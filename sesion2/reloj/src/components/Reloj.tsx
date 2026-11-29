@@ -1,29 +1,54 @@
 import {useEffect, useState} from 'react';
 
 import ListaInstantes from './ListaInstantes';
+import type { Instante } from '../types/Instante';
 
 function Reloj() {
     const [hora, setHora] = useState(() => new Date());
 
     // Inicializamos el estado de instantes con los datos guardados en localStorage
-    const [instantes, setInstantes] = useState<Date[]>(() => {
+    const [instantes, setInstantes] = useState<Instante[]>(() => {
         try {
-            const instantesGuardados = localStorage.getItem('instants');
-            if (instantesGuardados === null) {
+            const guardados = localStorage.getItem('instants');
+
+            if (guardados === null) {
                 return [];
             }
 
-            const datos: unknown = JSON.parse(instantesGuardados);
+            const datos: unknown = JSON.parse(guardados);
+
             if (!Array.isArray(datos)) {
                 return [];
             }
 
-            // JSON los guarda como strings, así que las fechas las convertimos otra vez a objetos Date y filtramos los que no sean fechas válidas
-            return datos.filter((fecha): fecha is string => typeof fecha === 'string').map(
-                (fecha) => new Date(fecha)).filter((fecha) => !Number.isNaN(fecha.getTime()));
-            
-        }
-        catch {
+            return datos.flatMap((dato: unknown, indice): Instante[] => {
+                // Compatibilidad con las fechas guardadas anteriormente.
+                if (typeof dato === 'string') {
+                    const fecha = new Date(dato);
+
+                    return Number.isNaN(fecha.getTime())
+                        ? []
+                        : [{ id: `antiguo-${indice}`, fecha }];
+                }
+
+                if (
+                    typeof dato === 'object' &&
+                    dato !== null &&
+                    'id' in dato &&
+                    typeof dato.id === 'string' &&
+                    'fecha' in dato &&
+                    typeof dato.fecha === 'string'
+                ) {
+                    const fecha = new Date(dato.fecha);
+
+                    return Number.isNaN(fecha.getTime())
+                        ? []
+                        : [{ id: dato.id, fecha }];
+                }
+
+                return [];
+            });
+        } catch {
             return [];
         }
     });
@@ -43,9 +68,20 @@ function Reloj() {
             console.error('Error al guardar los instantes en localStorage:', error);
         }
     }, [instantes]);
+    
     function guardarInstante() {
-        const instante = new Date();
+        const instante: Instante = {
+            id: crypto.randomUUID(),
+            fecha: new Date(),
+        };
+
         setInstantes((anteriores) => [...anteriores, instante]);
+    }
+
+    function borrarInstante(idABorrar: string) {
+        setInstantes((anteriores) =>
+            anteriores.filter((instante) => instante.id !== idABorrar)
+        );
     }
     
     return (
@@ -57,7 +93,7 @@ function Reloj() {
             <button onClick={guardarInstante}>
                 Guardar instante
             </button>
-            <ListaInstantes instantes={instantes} />
+            <ListaInstantes instantes={instantes} onBorrar={borrarInstante} />
         </section>
     );
 }

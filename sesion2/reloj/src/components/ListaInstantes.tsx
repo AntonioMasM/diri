@@ -1,8 +1,11 @@
+import type { Instante } from '../types/Instante';
+
 type ListaInstantesProps = {
-    instantes: Date[];
+    instantes: Instante[];
+    onBorrar: (id: string) => void;
 };
 
-function ListaInstantes({ instantes}: ListaInstantesProps) {
+function ListaInstantes({ instantes, onBorrar }: ListaInstantesProps) {
     return (
         <section>
             <h3>Instantes guardados</h3>
@@ -10,9 +13,15 @@ function ListaInstantes({ instantes}: ListaInstantesProps) {
                 <p>Todavía no has guardado ningún instante.</p>
             ) : (
                 <ol>
-                    {instantes.map((instante, indice) => (
-                        <li key={indice}>
-                            <time>{instante.toLocaleTimeString()}</time>
+                    {instantes.map((instante) => (
+                        <li key={instante.id}>
+                            <time>{instante.fecha.toLocaleTimeString()}</time>
+                            <button
+                                type="button"
+                                onClick={() => onBorrar(instante.id)}
+                            >
+                                Borrar
+                            </button>
                         </li>
                     ))}
                 </ol>
