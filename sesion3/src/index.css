@@ -204,3 +204,11 @@ dialog p {
 .items-page tbody tr.fila-seleccionada {
   background-color: #dbeafe;
 }
+
+.filtro-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}

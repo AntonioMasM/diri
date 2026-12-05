@@ -16,6 +16,8 @@ export default function ItemsView() {
     buscarItem,
     mensajeModal,
     cerrarModal,
+    textoFiltro,
+    setTextoFiltro,
   } = useItemsViewModel(id);
 
   return (
@@ -41,6 +43,22 @@ export default function ItemsView() {
         <button type="submit">Buscar</button>
       </form>
 
+      <div className="filtro-items">
+        <label htmlFor="filtro-items">Filtrar por nombre:</label>
+
+        <input
+          id="filtro-items"
+          type="search"
+          placeholder="Escribe parte del nombre"
+          value={textoFiltro}
+          onChange={(event) => setTextoFiltro(event.target.value)}
+        />
+
+        <button type="button" onClick={() => setTextoFiltro("")}>
+          Limpiar filtro
+        </button>
+      </div>
+
       {mensajeError !== null ? (
         <p role="status">{mensajeError}</p>
       ) : (
@@ -61,6 +79,11 @@ export default function ItemsView() {
           </thead>
 
           <tbody>
+            {itemsVisibles.length === 0 && (
+              <tr>
+                <td colSpan={4}>No hay items que coincidan con el filtro.</td>
+              </tr>
+            )}
             {itemsVisibles.map((item) => (
               <tr
                 key={item.id}
