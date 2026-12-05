@@ -13,7 +13,7 @@ export default function App() {
       <Menu />
       <Routes>
         <Route path="/" element={<Navigate to="/items" />} />
-        <Route path="/items" element={<ItemsView />} />
+        <Route path="/items/:id?" element={<ItemsView />} />{" "}
         <Route path="/ayuda" element={<AyudaView />}>
           <Route
             path="preguntas-frecuentes"
