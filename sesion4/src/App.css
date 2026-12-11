@@ -1,0 +1,74 @@
+.App {
+  max-width: 960px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  background-color: #f3f6fa;
+}
+
+.App > h1 {
+  margin: 28px 0;
+  color: #203d4b;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  text-align: center;
+}
+
+.programs {
+  padding: 18px 24px;
+  background-color: white;
+  border: 1px solid #dce5ec;
+  border-radius: 14px;
+}
+
+.ulEnrol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parentLabels {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.parentLabels input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #216b78;
+  cursor: pointer;
+}
+
+.parentLabels .radioSel {
+  margin-left: 20px;
+}
+
+.ulEnrol > li:last-child {
+  padding: 8px 12px;
+  color: #185461;
+  background-color: #e8f4f6;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .App {
+    padding: 20px 12px 32px;
+  }
+
+  .programs {
+    padding: 16px;
+  }
+
+  .ulEnrol {
+    justify-content: center;
+  }
+}

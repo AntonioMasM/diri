@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import "./EnrolmentForm.css";
 import type { Student } from "../../entities/Student";
@@ -8,6 +8,7 @@ interface EnrolmentFormProps {
   currentEnrolments: number;
   onChangeEnrolments: (updateEnrolments: number) => void;
   onStudentChanged: (student: Student) => void;
+  editingStudent?: Student;
 }
 
 function EnrolmentForm(props: EnrolmentFormProps) {
@@ -16,22 +17,46 @@ function EnrolmentForm(props: EnrolmentFormProps) {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [welcomeMessage, setWelcomeMessage] = useState("");
+  const [btnTitle, setBtnTitle] = useState("Registrar");
+  const [editingStudentID, setEditingStudentID] = useState<string>();
+
+  /* eslint-disable react-hooks/set-state-in-effect -- Patrón docente de la diapositiva 245. */
+  useEffect(() => {
+    if (props.editingStudent) {
+      setEditingStudentID(props.editingStudent.id);
+      setFirstName(props.editingStudent.firstName);
+      setLastName(props.editingStudent.lastName);
+      setBtnTitle("Actualizar");
+    }
+  }, [props.editingStudent]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  const limpiar = () => {
+    setEditingStudentID(undefined);
+    setFirstName("");
+    setLastName("");
+    setBtnTitle("Registrar");
+    nameInputRef.current?.focus();
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    setWelcomeMessage(`Bienvenido/a ${firstName} ${lastName}`);
-    props.onChangeEnrolments(props.currentEnrolments + 1);
-
-    const student: Student = {
-      firstName: firstName,
-      lastName: lastName,
-      program: props.chosenProgram,
-    };
-
-    props.onStudentChanged(student);
-
-    event.currentTarget.reset();
-    nameInputRef.current?.focus();
     event.preventDefault();
+
+    setWelcomeMessage(`Bienvenido/a ${firstName} ${lastName}`);
+
+    // Solo cuentan las altas.
+    if (editingStudentID === undefined) {
+      props.onChangeEnrolments(props.currentEnrolments + 1);
+    }
+
+    props.onStudentChanged({
+      id: editingStudentID,
+      firstName,
+      lastName,
+      program: props.chosenProgram,
+    });
+
+    limpiar();
   };
 
   return (
@@ -41,9 +66,10 @@ function EnrolmentForm(props: EnrolmentFormProps) {
         <label>Nombre:</label>
         <input
           type="text"
-          ref={nameInputRef}
           name="fname"
-          onBlur={(e) => setFirstName(e.target.value)}
+          onChange={(event) => setFirstName(event.target.value)}
+          ref={nameInputRef}
+          value={firstName}
         />
 
         <br />
@@ -51,14 +77,17 @@ function EnrolmentForm(props: EnrolmentFormProps) {
         <input
           type="text"
           name="lname"
-          onBlur={(e) => setLastName(e.target.value)}
+          onChange={(event) => setLastName(event.target.value)}
+          value={lastName}
         />
 
         <br />
         <br />
 
-        <input type="submit" value="Registrar" />
-
+        <input type="submit" value={btnTitle} />
+        <button type="button" onClick={limpiar}>
+          Cancelar
+        </button>
         <label id="welcomeMessage" className="message">
           {welcomeMessage}
         </label>

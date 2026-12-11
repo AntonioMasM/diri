@@ -10,6 +10,7 @@ function App() {
   const [student, setStudent] = useState<Student>();
   const [ugEnrolments, setUGEnrolments] = useState(0);
   const [pgEnrolments, setPGEnrolments] = useState(0);
+  const [editingStudent, setEditingStudent] = useState<Student>();
 
   const handleChangeProgram = (event: FormEvent<HTMLLIElement>) => {
     const input = event.target as HTMLInputElement;
@@ -62,8 +63,9 @@ function App() {
         onStudentChanged={setStudent}
         currentEnrolments={selectedEnrolments()}
         onChangeEnrolments={handleChangeEnrolments}
+        editingStudent={editingStudent}
       />
-      <EnrolList student={student} onStudentRemoved={handleStudentRemoved} />
+      <EnrolList student={student} onStudentRemoved={handleStudentRemoved} onStudentEditing={setEditingStudent} />
     </div>
   );
 }

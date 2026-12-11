@@ -16,29 +16,36 @@ import {
 interface EnrolListProps {
   student?: Student;
   onStudentRemoved: (student: Student) => void;
+  onStudentEditing: (student: Student) => void;
 }
 
 function EnrolList(props: EnrolListProps) {
   const [items, setItems] = useState<Student[]>([]);
 
-  useEffect(() => {
-    if (props.student) {
-      const currentID = props.student.id;
+/* eslint-disable react-hooks/set-state-in-effect -- Patrón docente de la diapositiva 249. */
+useEffect(() => {
+  if (props.student) {
+    const editado = props.student;
 
-      if (currentID === undefined) {
-        const student: Student = {
-          ...props.student,
-          id: crypto.randomUUID(),
-        };
+    if (editado.id === undefined) {
+      const student: Student = {
+        ...editado,
+        id: crypto.randomUUID(),
+      };
 
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setItems((prev) => [...prev, student]);
-      }
+      setItems(prev => [...prev, student]);
+    } else {
+      // Reemplazamos el estudiante sin modificar la lista anterior.
+      setItems(prev =>
+        prev.map(s => (s.id === editado.id ? editado : s))
+      );
     }
-  }, [props.student]);
+  }
+}, [props.student]);
+/* eslint-enable react-hooks/set-state-in-effect */
 
   const handleEdit = (item: Student) => {
-    void item;
+    props.onStudentEditing(item);
   };
 
   const handleDelete = (item: Student) => {

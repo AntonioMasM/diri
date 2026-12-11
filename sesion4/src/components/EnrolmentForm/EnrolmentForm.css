@@ -1,44 +1,106 @@
 .enrolForm {
-  width: 360px;
-  max-width: calc(100% - 64px);
-  margin: 40px auto;
-  padding: 24px;
-  font-family: Arial, sans-serif;
-  text-align: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 28px;
   background-color: white;
-  box-shadow: 0 2px 6px #00000033;
+  border: 1px solid #dce5ec;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #203d4b0a;
+}
+
+.enrolForm br {
+  display: none;
 }
 
 .enrolForm h1,
 .enrolForm h2 {
-  margin: 0 0 32px;
+  grid-column: 1 / -1;
+  margin: 0 0 12px;
+  color: #203d4b;
+  font-size: 1.3rem;
 }
 
 .enrolForm label {
-  display: inline-block;
-  margin-right: 12px;
+  grid-column: 1 / -1;
+  color: #455b6a;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .enrolForm input[type="text"] {
-  box-sizing: border-box;
-  width: 210px;
-  max-width: 100%;
-  margin-bottom: 20px;
-  padding: 12px;
-  border: 1px solid #eeeeee;
-  box-shadow: 0 0 12px #0000000d;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  color: #243746;
+  background-color: #fbfcfe;
+  border: 1px solid #bccbd6;
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.enrolForm input[type="text"]:focus {
+  outline: none;
+  border-color: #216b78;
+  box-shadow: 0 0 0 3px #216b7826;
+}
+
+.enrolForm input[type="submit"],
+.enrolForm button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 .enrolForm input[type="submit"] {
-  padding: 8px 12px;
   color: white;
-  background-color: #4795a6;
-  border: 1px solid #356f7c;
-  cursor: pointer;
+  background-color: #216b78;
+}
+
+.enrolForm input[type="submit"]:hover {
+  background-color: #185461;
+}
+
+.enrolForm button {
+  color: #344d5c;
+  background-color: #eef2f6;
+  border-color: #d3dee6;
+}
+
+.enrolForm button:hover {
+  background-color: #e0e8ef;
+}
+
+.enrolForm input[type="submit"]:focus-visible,
+.enrolForm button:focus-visible {
+  outline: 3px solid #216b78;
+  outline-offset: 3px;
 }
 
 .enrolForm .message {
-  margin: 12px 0 0 8px;
-  color: green;
-  font-style: italic;
+  margin: 4px 0 0;
+  padding: 12px;
+  color: #25613b;
+  background-color: #edf7ef;
+  border-radius: 8px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.enrolForm .message:empty {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .enrolForm {
+    padding: 20px;
+  }
 }
