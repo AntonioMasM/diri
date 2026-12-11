@@ -2,7 +2,13 @@ import { useState } from "react";
 import type { FormEvent} from "react";
 import "./EnrolmentForm.css";
 
-function EnrolmentForm() {
+interface EnrolmentFormProps {
+    chosenProgram: string;
+    currentEnrolments: number;
+    onChangeEnrolments: (updatedEnrolments: number) => void;
+} 
+
+function EnrolmentForm(props: EnrolmentFormProps) {
 
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -10,13 +16,14 @@ function EnrolmentForm() {
 
     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         setWelcomeMessage(`Bienvenido ${firstName} ${lastName}`);
+        props.onChangeEnrolments(props.currentEnrolments + 1);
         event.preventDefault();
     };
 
     return (
         <div>
             <form className="enrolForm" onSubmit={handleSubmit}>
-                <h2>Datos del Estudiante</h2>
+                <h2>Datos del Estudiante - {props.chosenProgram}</h2>
                 <label>Nombre:</label>
                 <input type="text" name="fname" onBlur={(e) => setFirstName(e.target.value)} />
 
