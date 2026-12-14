@@ -1,5 +1,4 @@
 import "./EnrolList.css";
-import { useEffect, useState } from "react";
 import type { Student } from "../../entities/Student";
 import { MdEdit, MdDelete } from "react-icons/md";
 import {
@@ -14,45 +13,12 @@ import {
 } from "@fluentui/react-components";
 
 interface EnrolListProps {
-  student?: Student;
+  students: Student[];
   onStudentRemoved: (student: Student) => void;
   onStudentEditing: (student: Student) => void;
 }
 
 function EnrolList(props: EnrolListProps) {
-  const [items, setItems] = useState<Student[]>([]);
-
-/* eslint-disable react-hooks/set-state-in-effect -- Patrón docente de la diapositiva 249. */
-useEffect(() => {
-  if (props.student) {
-    const editado = props.student;
-
-    if (editado.id === undefined) {
-      const student: Student = {
-        ...editado,
-        id: crypto.randomUUID(),
-      };
-
-      setItems(prev => [...prev, student]);
-    } else {
-      // Reemplazamos el estudiante sin modificar la lista anterior.
-      setItems(prev =>
-        prev.map(s => (s.id === editado.id ? editado : s))
-      );
-    }
-  }
-}, [props.student]);
-/* eslint-enable react-hooks/set-state-in-effect */
-
-  const handleEdit = (item: Student) => {
-    props.onStudentEditing(item);
-  };
-
-  const handleDelete = (item: Student) => {
-    setItems((prev) => prev.filter((i) => i.id !== item.id));
-    props.onStudentRemoved(item);
-  };
-
   const columns: TableColumnDefinition<Student>[] = [
     createTableColumn<Student>({
       columnId: "firstName",
@@ -75,12 +41,16 @@ useEffect(() => {
       renderCell: (item) => (
         <div>
           <MdEdit
-            style={{ cursor: "pointer", marginRight: "10px" }}
-            onClick={() => handleEdit(item)}
+            style={{
+              cursor: "pointer",
+              marginRight: "10px",
+            }}
+            onClick={() => props.onStudentEditing(item)}
           />
+
           <MdDelete
             style={{ cursor: "pointer" }}
-            onClick={() => handleDelete(item)}
+            onClick={() => props.onStudentRemoved(item)}
           />
         </div>
       ),
@@ -89,7 +59,11 @@ useEffect(() => {
 
   return (
     <div className="enrolList">
-      <DataGrid items={items} columns={columns} getRowId={(item) => item.id!}>
+      <DataGrid
+        items={props.students}
+        columns={columns}
+        getRowId={(item) => item.id!}
+      >
         <DataGridHeader>
           <DataGridRow>
             {({ renderHeaderCell }) => (
