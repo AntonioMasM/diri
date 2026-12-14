@@ -1,71 +1,89 @@
 import "./App.css";
-import { useState, type FormEvent } from "react";
-import "./components/EnrolmentForm/EnrolmentForm.css";
+import { useState } from "react";
 import EnrolmentForm from "./components/EnrolmentForm/EnrolmentForm";
 import EnrolList from "./components/EnrolList/EnrolList";
-import type { Student } from "./entities/Student";
+import { EnrolmentViewModel } from "./viewmodels/EnrolmentViewModel";
+import { useEnrolmentViewModel } from "./viewmodels/useEnrolmentViewModel";
 
 function App() {
-  const [program, setProgram] = useState("UG");
-  const [student, setStudent] = useState<Student>();
-  const [ugEnrolments, setUGEnrolments] = useState(0);
-  const [pgEnrolments, setPGEnrolments] = useState(0);
-  const [editingStudent, setEditingStudent] = useState<Student>();
+  const [viewModel] = useState(() => new EnrolmentViewModel());
 
-  const handleChangeProgram = (event: FormEvent<HTMLLIElement>) => {
-    const input = event.target as HTMLInputElement;
-    setProgram(input.value);
-  };
-
-  const handleChangeEnrolments = (updateEnrolments: number) => {
-    if (program === "UG") {
-      setUGEnrolments(updateEnrolments);
-    } else {
-      setPGEnrolments(updateEnrolments);
-    }
-  };
-
-  const selectedEnrolments = (): number => {
-    return program === "UG" ? ugEnrolments : pgEnrolments;
-  };
-
-  const handleStudentRemoved = (student: Student): void => {
-    if (student.program === "UG") {
-      setUGEnrolments(ugEnrolments - 1);
-    } else {
-      setPGEnrolments(pgEnrolments - 1);
-    }
-  };
+  const {
+    state,
+    currentEnrolments,
+    btnTitle,
+    estado,
+    accion,
+    pendiente,
+    reiniciarError,
+  } = useEnrolmentViewModel(viewModel);
 
   return (
     <div className="App">
       <div className="programs">
         <ul className="ulEnrol">
-          <li className="parentLabels" onChange={handleChangeProgram}>
-            <input type="radio" value="UG" name="programGroup" defaultChecked />
+          <li className="parentLabels">
+            <input
+              type="radio"
+              value="UG"
+              name="programGroup"
+              checked={state.program === "UG"}
+              disabled={pendiente}
+              onChange={() => viewModel.setProgram("UG")}
+            />
             Grado
             <input
               type="radio"
               className="radioSel"
               value="PG"
               name="programGroup"
+              checked={state.program === "PG"}
+              disabled={pendiente}
+              onChange={() => viewModel.setProgram("PG")}
             />
             Postgrado
           </li>
+
           <li>
-            Matriculaciones actuales ({program}): {selectedEnrolments()}
+            Matriculaciones actuales ({state.program}): {currentEnrolments}
           </li>
         </ul>
       </div>
+
       <h1>Aplicación Matrícula</h1>
+
       <EnrolmentForm
-        chosenProgram={program}
-        onStudentChanged={setStudent}
-        currentEnrolments={selectedEnrolments()}
-        onChangeEnrolments={handleChangeEnrolments}
-        editingStudent={editingStudent}
+        chosenProgram={state.program}
+        editingStudentID={state.editingStudentID}
+        firstName={state.firstName}
+        lastName={state.lastName}
+        welcomeMessage={state.welcomeMessage}
+        btnTitle={btnTitle}
+        action={accion}
+        pendiente={pendiente}
+        error={estado.error}
+        guardados={estado.guardados}
+        onFirstNameChanged={(value) => viewModel.setFirstName(value)}
+        onLastNameChanged={(value) => viewModel.setLastName(value)}
+        onCancel={() => {
+          viewModel.cancelEditing();
+          reiniciarError();
+        }}
       />
-      <EnrolList student={student} onStudentRemoved={handleStudentRemoved} onStudentEditing={setEditingStudent} />
+
+      <div inert={pendiente} aria-busy={pendiente}>
+        <EnrolList
+          students={state.students}
+          onStudentRemoved={(student) => {
+            viewModel.removeStudent(student);
+            reiniciarError();
+          }}
+          onStudentEditing={(student) => {
+            viewModel.editStudent(student);
+            reiniciarError();
+          }}
+        />
+      </div>
     </div>
   );
 }
