@@ -61,7 +61,7 @@ function FoodOrder(props: FoodOrderProps) {
 
       <img
         className="orderImg"
-        src={`/images/${props.food.image}`}
+        src={`${import.meta.env.BASE_URL}images/${props.food.image}`}
         alt={props.food.name}
       />
 
