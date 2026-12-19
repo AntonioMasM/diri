@@ -1,15 +1,29 @@
-import { useState, type MouseEventHandler, type FormEvent } from "react";
+import {
+  useState,
+  useContext,
+  type MouseEventHandler,
+  type FormEvent,
+} from "react";
+
 import type { MenuItem } from "../entities/entities";
+import { FoodItemsContext } from "../context/FoodContext";
 
 interface FoodOrderProps {
   food: MenuItem;
-  onQuantityUpdated(id: number, quantity: number): void;
   onReturnToMenu: MouseEventHandler<HTMLButtonElement> | undefined;
 }
 
 function FoodOrder(props: FoodOrderProps) {
   const [quantity, setQuantity] = useState(1);
   const [orderSent, setOrderSent] = useState(false);
+
+  const context = useContext(FoodItemsContext);
+
+  if (!context) {
+    throw new Error("FoodOrder necesita estar dentro de FoodItemsContext");
+  }
+
+  const { setMenuItems } = context;
 
   const totalPrice = quantity * props.food.price;
 
@@ -25,7 +39,19 @@ function FoodOrder(props: FoodOrderProps) {
       return;
     }
 
-    props.onQuantityUpdated(props.food.id, quantity);
+    setMenuItems((previousItems) =>
+      previousItems.map((item) => {
+        if (item.id === props.food.id && quantity <= item.quantity) {
+          return {
+            ...item,
+            quantity: item.quantity - quantity,
+          };
+        }
+
+        return item;
+      })
+    );
+
     setOrderSent(true);
   }
 

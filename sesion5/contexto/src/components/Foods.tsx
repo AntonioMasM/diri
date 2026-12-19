@@ -1,16 +1,19 @@
-import { useState } from "react";
-import type { MenuItem } from "../entities/entities";
+import { useState, useContext } from "react";
 import FoodOrder from "./FoodOrder";
+import { FoodItemsContext } from "../context/FoodContext";
 
-interface FoodsProps {
-  foodItems: MenuItem[];
-  onQuantityUpdated(id: number, quantity: number): void;
-}
-
-function Foods(props: FoodsProps) {
+function Foods() {
   const [selectedFoodId, setSelectedFoodId] = useState<number | null>(null);
 
-  const selectedFood = props.foodItems.find(
+  const context = useContext(FoodItemsContext);
+
+  if (!context) {
+    throw new Error("Foods necesita estar dentro de FoodItemsContext");
+  }
+
+  const { menuItems } = context;
+
+  const selectedFood = menuItems.find(
     (item) => item.id === selectedFoodId
   );
 
@@ -18,7 +21,6 @@ function Foods(props: FoodsProps) {
     return (
       <FoodOrder
         food={selectedFood}
-        onQuantityUpdated={props.onQuantityUpdated}
         onReturnToMenu={() => setSelectedFoodId(null)}
       />
     );
@@ -31,7 +33,7 @@ function Foods(props: FoodsProps) {
       <p>Pulsa sobre cada producto para pedirlo</p>
 
       <ul className="ulFoods">
-        {props.foodItems.map((item) => {
+        {menuItems.map((item) => {
           return (
             <li key={item.id} className="liFoods">
               <button

@@ -1,7 +1,7 @@
 import "./App.css";
 import { useState, lazy, Suspense } from "react";
 import type { MenuItem } from "./entities/entities";
-
+import { FoodItemsContext } from "./context/FoodContext";
 const Foods = lazy(() => import("./components/Foods"));
 
 function App() {
@@ -42,27 +42,10 @@ function App() {
     },
   ]);
 
-  function handleQuantityUpdated(id: number, quantity: number) {
-    setMenuItems((previousItems) =>
-      previousItems.map((item) => {
-        if (
-          item.id === id &&
-          Number.isInteger(quantity) &&
-          quantity > 0 &&
-          quantity <= item.quantity
-        ) {
-          return {
-            ...item,
-            quantity: item.quantity - quantity,
-          };
-        }
 
-        return item;
-      }),
-    );
-  }
 
   return (
+  <FoodItemsContext value={{ menuItems, setMenuItems }}>
     <div className="App">
       <button
         className="toggleButton"
@@ -92,14 +75,12 @@ function App() {
 
       {isChooseFoodPage && (
         <Suspense fallback={<p>Cargando carta...</p>}>
-          <Foods
-            foodItems={menuItems}
-            onQuantityUpdated={handleQuantityUpdated}
-          />
+          <Foods />
         </Suspense>
       )}
     </div>
-  );
+  </FoodItemsContext>
+);
 }
 
 export default App;
