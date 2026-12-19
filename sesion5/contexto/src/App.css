@@ -1,0 +1,171 @@
+.App {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.title {
+  font-size: 30px;
+  margin: 30px 0 20px;
+}
+
+.subTitle,
+.foodTitle {
+  font-size: 24px;
+  margin: 20px 0;
+}
+
+.toggleButton {
+  padding: 8px 14px;
+}
+
+.ulApp,
+.ulFoods {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.liApp,
+.liFoods,
+.orderForm {
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid #dddddd;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.liApp {
+  padding: 16px;
+  text-align: left;
+}
+
+.liApp p {
+  margin: 5px 0;
+}
+
+.liApp p:first-child {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.foodCard {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background-color: white;
+  text-align: left;
+  color: #2c3e50;
+}
+
+.foodCard:hover {
+  background-color: #f4f4f4;
+}
+
+.foodImg {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.foodItem {
+  display: block;
+  padding: 16px;
+}
+
+.foodDesc {
+  display: block;
+}
+
+.foodPrice {
+  display: block;
+  color: #27ae60;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.foodItem .foodPrice {
+  text-align: right;
+  margin-top: 12px;
+}
+
+.foodOrder {
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.orderImg {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 8px;
+}
+
+.orderForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.orderForm p {
+  margin: 0;
+}
+
+.orderForm label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.orderForm input {
+  padding: 10px;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+}
+
+.orderForm input[type="number"] {
+  width: 80px;
+}
+
+.orderButtons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sendButton,
+.returnButton {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+}
+
+.sendButton {
+  background-color: #27ae60;
+}
+
+.returnButton {
+  background-color: #3498db;
+}
+
+.confirmation {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .ulApp,
+  .ulFoods {
+    grid-template-columns: 1fr;
+  }
+}
