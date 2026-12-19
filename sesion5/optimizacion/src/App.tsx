@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import { useState, memo, type FC } from "react";
 
 interface ItemListProps {
   items: string[];
@@ -13,6 +13,8 @@ const ItemList: FC<ItemListProps> = ({ items }) => {
     </div>
   );
 };
+
+const MemoizedItemList = memo(ItemList);
 
 const App: FC = () => {
   const [count, setCount] = useState<number>(0);
@@ -29,7 +31,7 @@ const App: FC = () => {
         Incrementar ({count})
       </button>
 
-      <ItemList items={items} />
+      <MemoizedItemList items={items} />
     </div>
   );
 };
