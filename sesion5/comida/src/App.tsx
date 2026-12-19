@@ -1,7 +1,8 @@
 import "./App.css";
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import type { MenuItem } from "./entities/entities";
-import Foods from "./components/Foods";
+
+const Foods = lazy(() => import("./components/Foods"));
 
 function App() {
   const [isChooseFoodPage, setIsChooseFoodPage] = useState(false);
@@ -90,10 +91,12 @@ function App() {
       )}
 
       {isChooseFoodPage && (
-        <Foods
-          foodItems={menuItems}
-          onQuantityUpdated={handleQuantityUpdated}
-        />
+        <Suspense fallback={<p>Cargando carta...</p>}>
+          <Foods
+            foodItems={menuItems}
+            onQuantityUpdated={handleQuantityUpdated}
+          />
+        </Suspense>
       )}
     </div>
   );
